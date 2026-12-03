@@ -1,0 +1,44 @@
+[
+  {
+    "Banco": "Galicia",
+    "Tarjeta": "Visa",
+    "Nombre": "Visa Galicia",
+    "Cuotas": "3",
+    "Interés": "0%",
+    "TNA": "",
+    "TEA": "",
+    "CFT": "",
+    "TEM": "",
+    "Tienda": "ONLINE",
+    "Promoción": "Jueves 25% de ahorro vía MODO",
+    "Legales": "Promoción válida los días jueves. Tope $15.000/mes. Aplica reintegro."
+  },
+  {
+    "Banco": "Mercado Pago",
+    "Tarjeta": "Crédito",
+    "Nombre": "Mercado Pago Crédito",
+    "Cuotas": "3",
+    "Interés": "0%",
+    "TNA": "",
+    "TEA": "",
+    "CFT": "",
+    "TEM": "",
+    "Tienda": "ONLINE",
+    "Promoción": "Miércoles 20% con tarjeta de crédito MP",
+    "Legales": "Mínimo $50.000. Tope $12.000/mes. Válido online y sucursales."
+  },
+  {
+    "Banco": "Galicia",
+    "Tarjeta": "Visa",
+    "Nombre": "Visa Galicia",
+    "Cuotas": "6",
+    "Interés": "0%",
+    "TNA": "45.0",
+    "TEA": "55.0",
+    "CFT": "60.0",
+    "TEM": "3.5",
+    "Tienda": "",
+    "Promoción": "",
+    "Legales": ""
+  }
+]
