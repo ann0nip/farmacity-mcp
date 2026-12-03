@@ -69,7 +69,7 @@ function parseDaysOfWeek(text?: string): string[] {
 
 export async function listBankPromosTool(
   args: ListBankPromosArgs
-): Promise<{ promos: BankPromo[]; disclaimer: string; lastUpdated: string }> {
+): Promise<{ promos: BankPromo[]; disclaimer: string; lastUpdated: string; warning?: string }> {
   const { bank, dayOfWeek } = args;
 
   const html = await fetchBankPromosPage();
@@ -78,9 +78,17 @@ export async function listBankPromosTool(
   const jsonDataMatch = html.match(/jsonData\s*=\s*(\[[\s\S]*?\]);/);
 
   if (!jsonDataMatch) {
-    throw new Error(
-      "Could not find jsonData in bank promos page. The page structure may have changed."
-    );
+    // Page structure has changed - return empty with warning
+    return {
+      promos: [],
+      disclaimer:
+        "Bank promotions page structure has changed and cannot be parsed automatically. " +
+        "Please visit https://www.farmacity.com/farmacity/medios-de-pago directly to see current promotions.",
+      lastUpdated: new Date().toISOString(),
+      warning:
+        "The bank promotions page no longer contains the expected jsonData structure. " +
+        "This tool was based on the page structure as of early December 2026, which appears to have been updated.",
+    };
   }
 
   let rawData: RawPromoData[];

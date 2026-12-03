@@ -4,7 +4,7 @@
 
 import { searchProducts } from "../farmacity-api.js";
 import type { ProductCard } from "../types.js";
-import { searchProductsTool } from "./search-products.js";
+import { vtexProductToCard } from "./search-products.js";
 
 export interface GetProductArgs {
   productId?: string;
@@ -34,16 +34,12 @@ export async function getProductTool(
     );
   }
 
-  // Reuse the search tool's conversion logic
-  const searchResult = await searchProductsTool({
-    query: results[0].productName,
-    limit: 1,
-    postalCode,
-  });
+  // Convert the product to ProductCard format
+  const card = vtexProductToCard(results[0]);
 
-  if (searchResult.products.length === 0) {
-    throw new Error("Failed to convert product data");
+  if (!card) {
+    throw new Error("Failed to convert product data - no valid seller/item found");
   }
 
-  return searchResult.products[0];
+  return card;
 }

@@ -12,7 +12,7 @@ export interface SearchProductsArgs {
   offset?: number;
 }
 
-function vtexProductToCard(product: VtexProduct): ProductCard | null {
+export function vtexProductToCard(product: VtexProduct): ProductCard | null {
   if (!product.items || product.items.length === 0) {
     return null;
   }

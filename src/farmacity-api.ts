@@ -138,7 +138,30 @@ export async function resolveLocation(
     );
   }
 
-  const data = (await response.json()) as RegionInfo;
+  // API returns an array of regions
+  const rawData = (await response.json()) as Array<{
+    id: string;
+    sellers: Array<{
+      id: string;
+      name: string;
+      logo: string;
+    }>;
+    geoCoordinates?: number[];
+  }>;
+
+  if (!rawData || rawData.length === 0) {
+    return null;
+  }
+
+  // Take the first region (there's usually only one per postal code + sc)
+  const region = rawData[0];
+
+  const data: RegionInfo = {
+    regionId: region.id,
+    sellers: region.sellers.map((s) => s.id),
+    geoCoordinates: region.geoCoordinates || [],
+  };
+
   setCache(cacheKey, data, CACHE_REGIONS);
 
   return data;
