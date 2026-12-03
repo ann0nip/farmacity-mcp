@@ -1,0 +1,108 @@
+[
+  {
+    "productId": "240916",
+    "productName": "Ibuprofeno 400 x 20 Comp",
+    "brand": "Genérico",
+    "link": "/ibuprofeno-400-x-20-comp/p",
+    "categories": ["/Medicamentos/Analgésicos/"],
+    "categoriesIds": ["/1/2/"],
+    "productClusters": {
+      "4950": "2X1"
+    },
+    "searchableClusters": {
+      "4950": "2X1"
+    },
+    "clusterHighlights": {
+      "4948": "Solo retiro en tienda"
+    },
+    "items": [
+      {
+        "itemId": "240916",
+        "name": "Ibuprofeno 400 x 20 Comp",
+        "ean": "7798420160383",
+        "images": [
+          {
+            "imageUrl": "https://farmacityar.vtexassets.com/arquivos/ids/240916/image.jpg",
+            "imageTag": "Ibuprofeno"
+          }
+        ],
+        "sellers": [
+          {
+            "sellerId": "1",
+            "sellerName": "Farmacity SA",
+            "commertialOffer": {
+              "Price": 6600,
+              "ListPrice": 6600,
+              "PriceWithoutDiscount": 6600,
+              "FullSellingPrice": 6600,
+              "IsAvailable": true,
+              "AvailableQuantity": 99999,
+              "Installments": [
+                {
+                  "Value": 2200,
+                  "InterestRate": 0,
+                  "NumberOfInstallments": 3,
+                  "PaymentSystemName": "Visa"
+                },
+                {
+                  "Value": 1100,
+                  "InterestRate": 0,
+                  "NumberOfInstallments": 6,
+                  "PaymentSystemName": "Visa"
+                }
+              ],
+              "DiscountHighLight": []
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "productId": "123456",
+    "productName": "Protector Solar FPS 50+ x 200ml",
+    "brand": "La Roche-Posay",
+    "link": "/protector-solar-fps-50-x-200ml/p",
+    "categories": ["/Dermocosméticos/Protección Solar/"],
+    "categoriesIds": ["/3/4/"],
+    "productClusters": {},
+    "searchableClusters": {},
+    "clusterHighlights": {},
+    "items": [
+      {
+        "itemId": "123456",
+        "name": "Protector Solar FPS 50+ x 200ml",
+        "ean": "1234567890123",
+        "images": [
+          {
+            "imageUrl": "https://farmacityar.vtexassets.com/arquivos/ids/123456/image.jpg",
+            "imageTag": "Protector Solar"
+          }
+        ],
+        "sellers": [
+          {
+            "sellerId": "1",
+            "sellerName": "Farmacity SA",
+            "commertialOffer": {
+              "Price": 45000,
+              "ListPrice": 50000,
+              "PriceWithoutDiscount": 50000,
+              "FullSellingPrice": 45000,
+              "IsAvailable": true,
+              "AvailableQuantity": 100,
+              "Installments": [
+                {
+                  "Value": 7500,
+                  "InterestRate": 0,
+                  "NumberOfInstallments": 6,
+                  "PaymentSystemName": "Visa"
+                }
+              ],
+              "DiscountHighLight": ["-10% Solo Web#271126-VSQ"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

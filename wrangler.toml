@@ -1,0 +1,6 @@
+name = "farmacity-mcp"
+main = "src/worker.ts"
+compatibility_date = "2024-12-03"
+
+[observability]
+enabled = true
