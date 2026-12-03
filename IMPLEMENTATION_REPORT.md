@@ -66,36 +66,43 @@
 
 ---
 
-## 🔍 What Was Verified Live (from research)
+## 🔍 Verification Status
 
-Based on the provided research document (`uploads/investigacion.md`), the following were **verified on December 3, 2026**:
+### ✅ Verified Live by Agent (Dec 3, 2026, 8:00 PM UTC)
 
-### ✅ Working Endpoints
-1. **Legacy Catalog Search:**
-   - `GET /api/catalog_system/pub/products/search?ft={query}&_from=0&_to=49`
-   - HTTP 206, returns JSON
-   - Tested with queries: "ibuprofeno" (112 results), "protector solar" (607 results)
-   - No authentication required
+**All tools tested end-to-end through the MCP server against real farmacity.com:**
+See LIVE_TEST_REPORT.md for full details.
 
-2. **Region Resolution:**
-   - `GET /api/checkout/pub/regions?country=ARG&postalCode={cp}&sc={sc}`
-   - Returns `regionId` and `sellers` array
-   - CP 5000 (Córdoba) + sc=4: seller `farmacityarsuc318`
-   - CP 1425 (CABA) + sc=4: sellers `farmacityarsuc35`, `suc355`, `suc407`, `suc47`
-   - CP 3500 (Resistencia) + sc=4: **empty sellers array** (no delivery)
+Based on live testing on December 3, 2026, 8:00 PM UTC:
 
-3. **Product Lookup by productId:**
-   - `fq=productId:240916` verified on Dec 3
-   - Returns single product (Ibuprofeno 400 x 20 Comp)
+1. **search_products** - Searched "ibuprofeno" in Córdoba (CP 5000), found 3 products with correct prices, 2x1/Black Friday promos ✅
+2. **get_product** - Retrieved Ibuprofeno 400 x 20 (ID 240916, ARS 6,600) successfully ✅
+3. **resolve_location** - Tested 3 postal codes:
+   - CP 5000 (Córdoba): `farmacityarsuc318`, sc=4 ✅
+   - CP 1425 (CABA): 4 sellers (`farmacityarsuc35`, `suc355`, `suc407`, `suc47`), sc=4 ✅
+   - CP 3500 (Resistencia): Empty sellers array (no delivery available) ✅
+4. **list_coupons** - Found 13 active coupons (BLACK10, BLACK20, MAQUILLAJE15, etc.) ✅
+5. **build_cart_link** - Generated URLs with:
+   - Regional seller: `farmacityarsuc318`, sc=4 for CP 5000 ✅
+   - Default seller: seller=1, sc=1 (fallback) ✅
+6. **compare_best_value** - Calculated ARS 330/comp, identified 2x1 promo correctly ✅
 
-4. **Bank Promos Page:**
-   - `/farmacity/medios-de-pago` contains embedded `jsonData` array
-   - 608 rows with structured fields: Banco, Tarjeta, Promoción, Legales, Tienda, etc.
-   - Successfully parsed in research
+**APIs Tested:**
+- Legacy Search: `GET /api/catalog_system/pub/products/search` (HTTP 206) ✅
+- Product lookup: `fq=productId:240916` (HTTP 200/206) ✅
+- Region resolution: `GET /api/checkout/pub/regions` (HTTP 200, returns array) ✅
+- Coupons page: `GET /cuponera` (HTTP 200) ✅
 
-5. **Branches List:**
-   - `/api/dataentities/SW/search?_where=active=True&an=farmacityar`
-   - 2043 active records (PICKIT + Farmacity branches)
+### ⚠️ Changed Since Research (Early Dec 3, 2026)
+
+7. **list_bank_promos** - Bank promos page `/farmacity/medios-de-pago` **no longer has `jsonData` structure**. The page was restructured between the research date (early Dec 3) and live test (evening Dec 3, same day). Tool now returns empty promos with warning. ⚠️
+
+### From Research Notes Only (Not Re-tested Today)
+
+The original research document also reported:
+- Intelligent Search with trade-policy/4 (114 results for "ibuprofeno")  
+- Branches list API (`/api/dataentities/SW/search`) with 2043 active records  
+- Some bank promos (Galicia 25% jueves, Mercado Pago 20% miércoles) - **page has since changed**
 
 ### ✅ Verified Patterns
 - **2x1 promotions:** Appear in `productClusters` (e.g., cluster 4950)
