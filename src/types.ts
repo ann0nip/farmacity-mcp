@@ -71,6 +71,8 @@ export interface ProductCard {
   discountHighlight?: string;
   promoTags: string[];
   isAvailable: boolean;
+  isPickupOnly: boolean;
+  isDeliverable: boolean;
   availabilityNotes: string[];
   installments?: {
     maxInstallments: number;

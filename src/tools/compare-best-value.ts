@@ -13,6 +13,7 @@ export interface CompareBestValueArgs {
   postalCode?: string;
   dayOfWeek?: string;
   bank?: string;
+  preferDeliverable?: boolean;
 }
 
 function extractUnit(productName: string): {
@@ -118,6 +119,16 @@ export async function compareBestValueTool(
   });
 
   const notes: string[] = [];
+
+  // Delivery vs pickup availability
+  if (product.isPickupOnly) {
+    notes.push(
+      "⚠️ This product is PICKUP-ONLY ('Solo retiro en tienda'). It cannot be delivered. " +
+        "If you need delivery, search for an alternative product."
+    );
+  } else if (product.isDeliverable) {
+    notes.push("✅ This product is deliverable (not pickup-only).");
+  }
 
   if (product.availabilityNotes.length > 0) {
     notes.push(...product.availabilityNotes);

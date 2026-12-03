@@ -10,6 +10,7 @@ export interface SearchProductsArgs {
   postalCode?: string;
   limit?: number;
   offset?: number;
+  excludePickupOnly?: boolean;
 }
 
 export function vtexProductToCard(product: VtexProduct): ProductCard | null {
@@ -54,12 +55,16 @@ export function vtexProductToCard(product: VtexProduct): ProductCard | null {
   }
 
   const availabilityNotes: string[] = [];
+  let isPickupOnly = false;
+  let isDeliverable = true;
 
   // Check cluster highlights for special availability
   if (product.clusterHighlights) {
     Object.values(product.clusterHighlights).forEach((highlight) => {
       if (highlight.toLowerCase().includes("solo retiro")) {
         availabilityNotes.push("Solo retiro en tienda");
+        isPickupOnly = true;
+        isDeliverable = false;
       }
       if (highlight.toLowerCase().includes("requiere receta")) {
         availabilityNotes.push("Requiere receta");
@@ -70,6 +75,7 @@ export function vtexProductToCard(product: VtexProduct): ProductCard | null {
   // Handle quantity 99999 as placeholder
   if (!offer.IsAvailable) {
     availabilityNotes.push("No disponible");
+    isDeliverable = false;
   } else if (offer.AvailableQuantity === 99999 || offer.AvailableQuantity === 100) {
     availabilityNotes.push("Stock sujeto a verificación");
   }
@@ -102,6 +108,8 @@ export function vtexProductToCard(product: VtexProduct): ProductCard | null {
     discountHighlight: offer.DiscountHighLight?.[0],
     promoTags,
     isAvailable: offer.IsAvailable,
+    isPickupOnly,
+    isDeliverable,
     availabilityNotes,
     installments,
   };
@@ -109,8 +117,8 @@ export function vtexProductToCard(product: VtexProduct): ProductCard | null {
 
 export async function searchProductsTool(
   args: SearchProductsArgs
-): Promise<{ products: ProductCard[]; totalFound: number; query: string; postalCode?: string }> {
-  const { query, limit = 20, offset = 0, postalCode } = args;
+): Promise<{ products: ProductCard[]; totalFound: number; query: string; postalCode?: string; filtered?: number }> {
+  const { query, limit = 20, offset = 0, postalCode, excludePickupOnly = false } = args;
 
   if (!query || query.trim().length === 0) {
     throw new Error("Query parameter is required and cannot be empty");
@@ -125,14 +133,22 @@ export async function searchProductsTool(
     to,
   });
 
-  const cards = results
+  let cards = results
     .map((product) => vtexProductToCard(product))
     .filter((card): card is ProductCard => card !== null);
 
+  const totalBeforeFilter = cards.length;
+
+  // Filter pickup-only if requested
+  if (excludePickupOnly) {
+    cards = cards.filter((card) => card.isDeliverable && !card.isPickupOnly);
+  }
+
   return {
     products: cards,
-    totalFound: cards.length, // Note: VTEX returns actual count in headers, but we work with what we got
+    totalFound: cards.length,
     query: query.trim(),
     postalCode,
+    ...(excludePickupOnly && { filtered: totalBeforeFilter - cards.length }),
   };
 }

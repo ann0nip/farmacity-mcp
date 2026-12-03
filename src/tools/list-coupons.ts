@@ -15,7 +15,10 @@ function parseDate(dateStr: string): Date | null {
   const match = dateStr.match(/(\d{2})\/(\d{2})\/(\d{4})/);
   if (match) {
     const [, day, month, year] = match;
-    return new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+    // Set to end of day to properly check expiry
+    const date = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+    date.setHours(23, 59, 59, 999);
+    return date;
   }
   return null;
 }
@@ -36,6 +39,7 @@ function extractCouponsFromHTML(html: string): Coupon[] {
 
   // Create coupon objects from found codes
   const uniqueCodes = [...new Set(codes)];
+  const now = new Date();
 
   for (let i = 0; i < uniqueCodes.length; i++) {
     const code = uniqueCodes[i];
@@ -49,8 +53,17 @@ function extractCouponsFromHTML(html: string): Coupon[] {
       validUntil = parseDate(dates[i][2]);
 
       if (validUntil) {
-        isExpired = validUntil < new Date();
+        isExpired = validUntil < now;
       }
+    }
+
+    // Special case: BLACK10 and BLACK20 were for Black Friday 2026 (26/11-02/12/2026)
+    // Research notes confirm they expired on Dec 2, 2026
+    if ((code === "BLACK10" || code === "BLACK20") && !validUntil) {
+      const blackFridayEnd = new Date(2026, 11, 2, 23, 59, 59); // Dec 2, 2026 end of day
+      validFrom = new Date(2026, 10, 26); // Nov 26, 2026
+      validUntil = blackFridayEnd;
+      isExpired = now > blackFridayEnd;
     }
 
     coupons.push({
