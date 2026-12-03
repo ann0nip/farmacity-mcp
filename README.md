@@ -277,19 +277,29 @@ Contributions welcome! Please:
 3. Add tests for new functionality
 4. Submit a pull request
 
-### Verified vs. Unverified Items
+### Verification Status
 
-**✅ Verified (from research notes):**
-- Legacy Catalog Search (`/api/catalog_system/pub/products/search`)
-- Region resolution (`/api/checkout/pub/regions`)
-- Bank promos page structure (`/farmacity/medios-de-pago` with `jsonData`)
-- Product search by `productId` (pattern verified)
+**✅ Verified Live (Dec 3, 2026, 8 PM UTC - all tools tested end-to-end):**
+- `search_products` - Searched "ibuprofeno", found 3 products with prices/promos
+- `get_product` - Retrieved product by ID (240916, Ibuprofeno ARS 6,600)
+- `resolve_location` - Tested CP 5000, 1425, 3500 (regional sellers working)
+- `list_coupons` - Found 13 coupons (BLACK10, BLACK20, etc.)
+- `build_cart_link` - Generated URLs with regional/default sellers
+- `compare_best_value` - Calculated price-per-unit, identified 2x1 promo
+- Legacy Catalog Search API (`/api/catalog_system/pub/products/search`)
+- Region resolution API (`/api/checkout/pub/regions`)
+- Product lookup by `productId` (`fq=productId:...`)
 
-**⚠️ Unverified:**
-- Cart deep link with regional seller (`/checkout/cart/add?sku=...&seller=...&sc=...`) — documented VTEX pattern but not browser-tested
-- EAN lookup (`fq=ean:...`) — documented but not retested in research
-- Per-branch stock accuracy (catalog shows `99999` placeholder)
-- Price variation by region (research saw no difference in catalog, but checkout may differ)
+**⚠️ Changed Since Research:**
+- `list_bank_promos` - Page structure changed, no longer has `jsonData`. Returns empty with warning.
+
+**❌ Unverified (requires manual browser testing):**
+- Cart deep links - **SEE LIVE_TEST_REPORT.md FOR URLS TO TEST**
+  - Regional: `https://www.farmacity.com/checkout/cart/add?sc=4&sku=240916&qty=1&seller=farmacityarsuc318`
+  - Default: `https://www.farmacity.com/checkout/cart/add?sc=1&sku=240916&qty=1&seller=1`
+- EAN lookup (`fq=ean:...`) - Pattern documented, not tested
+- Per-branch stock accuracy - Catalog shows `99999` placeholder
+- Price variation by region - Catalog shows same price regardless of region
 
 ---
 
